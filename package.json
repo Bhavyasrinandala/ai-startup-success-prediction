@@ -1,0 +1,11 @@
+{
+  "name": "ai-startup-success-prediction-and-validation-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root workspace scripts for AI STARTUP SUCCESS PREDICTION AND VALIDATION SYSTEM",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "install:frontend": "npm --prefix frontend install"
+  }
+}
