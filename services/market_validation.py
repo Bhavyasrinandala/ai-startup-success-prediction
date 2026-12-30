@@ -82,7 +82,7 @@ def validate_market(startup_input: dict[str, Any]) -> dict[str, Any]:
 
     opportunities = [
         f"Target market '{startup_input['target_market']}' with '{demand}' stated demand.",
-        f"Differentiation leverage: {startup_input['competitive_advantage']}.",
+        f"Differentiation leverage: {startup_input['competitive_advantage'].rstrip('.')}.",
     ]
     if market_size is not None:
         opportunities.append(f"User-estimated addressable market size: {format_currency(market_size)}.")

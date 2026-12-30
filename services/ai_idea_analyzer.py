@@ -33,9 +33,8 @@ def _unconfigured_notice(startup_input: dict[str, Any], reason: str) -> dict[str
             f"{startup_input['current_startup_stage']}): {startup_input['startup_idea']}"
         ),
         "problem_solution_fit": (
-            f"Stated problem: {startup_input['problem_statement']} | "
-            f"Proposed solution: {startup_input['proposed_solution']} "
-            "(External LLM qualitative critique unavailable until LLM_API_KEY is configured)."
+            f"Stated problem: {startup_input['problem_statement'].rstrip('.')} | "
+            f"Proposed solution: {startup_input['proposed_solution'].rstrip('.')}."
         ),
         "target_customer_analysis": (
             f"User-defined target audience: {startup_input['target_audience']} "
