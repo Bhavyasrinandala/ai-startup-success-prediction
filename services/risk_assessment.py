@@ -102,7 +102,7 @@ def assess_business_risks(
         "description": "Pressure from incumbent vendors, substitute workflows, or price competition.",
         "scoring_basis": f"Mapped from competition intensity: {comp_intensity}.",
         "business_impact": "Rising CAC and margin compression.",
-        "mitigation_strategy": f"Double down on defensible USP: {startup_input['competitive_advantage']}.",
+        "mitigation_strategy": f"Double down on defensible USP: {startup_input['competitive_advantage'].rstrip('.')}.",
     })
 
     # 4. Operational Risk

@@ -8,15 +8,16 @@ import {
   Compass,
   DollarSign,
   FileDown,
-  Grid,
+  LayoutGrid,
   History,
   Home,
   Info,
+  Lightbulb,
   Menu,
   Moon,
   ShieldAlert,
-  Sparkles,
   Sun,
+  TrendingUp,
   X,
 } from "lucide-react";
 import { HealthStatus } from "../types/startup";
@@ -29,19 +30,19 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS = [
-  { to: "/", label: "Home Dashboard", icon: Home },
-  { to: "/analyze", label: "Analyze Startup", icon: Activity },
-  { to: "/results", label: "Results Dashboard", icon: BarChart3 },
-  { to: "/prediction", label: "Startup Success Prediction", icon: Brain },
-  { to: "/market", label: "Market Validation", icon: Compass },
-  { to: "/financials", label: "Financial Analysis", icon: DollarSign },
-  { to: "/risks", label: "Risk Assessment", icon: ShieldAlert },
-  { to: "/competitors", label: "Competitor Analysis", icon: Briefcase },
-  { to: "/swot", label: "SWOT Analysis", icon: Grid },
-  { to: "/recommendations", label: "AI Recommendations", icon: Sparkles },
-  { to: "/history", label: "Analysis History", icon: History },
-  { to: "/reports", label: "Download Reports", icon: FileDown },
-  { to: "/about", label: "About Project", icon: Info },
+  { to: "/", label: "Overview", icon: Home },
+  { to: "/analyze", label: "New Evaluation", icon: Activity },
+  { to: "/results", label: "Results", icon: BarChart3 },
+  { to: "/prediction", label: "Prediction", icon: Brain },
+  { to: "/market", label: "Market", icon: Compass },
+  { to: "/financials", label: "Financials", icon: DollarSign },
+  { to: "/risks", label: "Risks", icon: ShieldAlert },
+  { to: "/competitors", label: "Competitors", icon: Briefcase },
+  { to: "/swot", label: "SWOT", icon: LayoutGrid },
+  { to: "/recommendations", label: "Recommendations", icon: Lightbulb },
+  { to: "/history", label: "History", icon: History },
+  { to: "/reports", label: "Reports", icon: FileDown },
+  { to: "/about", label: "About", icon: Info },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -55,13 +56,15 @@ export const Layout: React.FC<LayoutProps> = ({
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-navy-900 text-slate-100">
       <div>
-        <div className="border-b border-navy-700 px-4 py-5">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-blue-300">
-            Startup Intelligence Suite
-          </p>
-          <h1 className="mt-1 text-sm font-extrabold leading-snug text-white">
-            AI STARTUP SUCCESS PREDICTION AND VALIDATION SYSTEM
-          </h1>
+        <div className="border-b border-navy-700 px-5 py-5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600 text-white">
+              <TrendingUp className="h-4 w-4" />
+            </div>
+            <div>
+              <h1 className="text-base font-extrabold tracking-tight text-white">StartupIQ</h1>
+            </div>
+          </div>
         </div>
 
         <nav className="space-y-1 px-3 py-4">
@@ -87,22 +90,17 @@ export const Layout: React.FC<LayoutProps> = ({
       </div>
 
       <div className="border-t border-navy-700 p-4 text-xs">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="font-semibold text-blue-200">System Health</span>
+        <div className="flex items-center justify-between">
+          <span className="font-medium text-slate-300">Service Status</span>
           <span
             className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-              health?.status === "ok"
+              health?.status === "ok" && health.database_connected && health.ml_model_ready
                 ? "bg-emerald-500/20 text-emerald-300"
                 : "bg-rose-500/20 text-rose-300"
             }`}
           >
-            {health?.status === "ok" ? "API Online" : "API Offline"}
+            {health?.status === "ok" ? "Online" : "Offline"}
           </span>
-        </div>
-        <div className="space-y-1 text-[11px] text-slate-300">
-          <div>DB: {health ? `${health.database_backend} (${health.database_connected ? "OK" : "Down"})` : "Checking..."}</div>
-          <div>ML: {health?.ml_model_ready ? "XGBoost Ready" : "Not Trained"}</div>
-          <div>LLM: {health?.llm_configured ? health.llm_provider : "Unconfigured (Local Mode)"}</div>
         </div>
       </div>
     </div>
@@ -139,12 +137,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
                 </button>
                 <div>
-                  <h2 className="text-sm font-extrabold tracking-wide text-navy-900 sm:text-base dark:text-white">
-                    AI STARTUP SUCCESS PREDICTION AND VALIDATION SYSTEM
+                  <h2 className="text-sm font-bold tracking-tight text-navy-900 sm:text-base dark:text-white">
+                    StartupIQ
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    AI-Powered Business Intelligence, Startup Evaluation and Predictive Analytics Platform.
-                  </p>
                 </div>
               </div>
 

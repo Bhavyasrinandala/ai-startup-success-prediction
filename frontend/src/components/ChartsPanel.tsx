@@ -16,6 +16,17 @@ import {
 } from "recharts";
 import { ValidationResult } from "../types/startup";
 
+const formatUsdAxis = (val: number): string => {
+  const abs = Math.abs(Math.round(val / 1000));
+  return val < 0 ? `-$${abs}k` : `$${abs}k`;
+};
+
+const formatUsdTooltip = (val: number): string => {
+  const n = Number(val);
+  const abs = Math.abs(n).toLocaleString();
+  return n < 0 ? `-$${abs}` : `$${abs}`;
+};
+
 export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) => {
   const { prediction, financial_analysis, risk_assessment } = result;
 
@@ -58,9 +69,9 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* 1. Prediction Probability Chart */}
-      <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-          Prediction Probability Distribution (Statistical Estimate)
+          Outcome Probability
         </h3>
         {probData.length > 0 ? (
           <div className="mt-3 h-64">
@@ -77,15 +88,15 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
           </div>
         ) : (
           <p className="mt-6 text-xs text-amber-700 dark:text-amber-300">
-            Insufficient financial/profile evidence to chart calibrated probability.
+            Add funding and industry details to estimate outcome probability.
           </p>
         )}
       </div>
 
       {/* 2. Risk Distribution Chart */}
-      <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-          Risk Distribution Across 8 Business Dimensions
+          Risk by Dimension
         </h3>
         <div className="mt-3 h-64">
           <ResponsiveContainer width="100%" height="100%">
@@ -116,9 +127,9 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
       </div>
 
       {/* 3. Revenue vs Expenses Comparison Chart */}
-      <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-          12-Month Projected Revenue vs. Operating Expenses (Estimated)
+          12-Month Financial Projection
         </h3>
         {projData.length > 0 ? (
           <div className="mt-3 h-64">
@@ -126,26 +137,26 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
               <LineChart data={projData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
+                <YAxis tick={{ fontSize: 11 }} tickFormatter={formatUsdAxis} />
+                <Tooltip formatter={(val: number) => formatUsdTooltip(val)} />
                 <Legend />
-                <Line type="monotone" dataKey="revenue" name="Monthly Revenue ($)" stroke="#1D4ED8" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="expenses" name="Monthly Expenses ($)" stroke="#DC2626" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="net_profit_loss" name="Net P/L ($)" stroke="#0EA5E9" strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#1D4ED8" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="expenses" name="Expenses" stroke="#DC2626" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="net_profit_loss" name="Net P/L" stroke="#0EA5E9" strokeDasharray="4 4" />
               </LineChart>
             </ResponsiveContainer>
           </div>
         ) : (
           <p className="mt-6 text-xs text-slate-500">
-            Provide both expected monthly revenue and monthly expenses to render financial comparison charts.
+            Enter monthly revenue and expenses to view projections.
           </p>
         )}
       </div>
 
-      {/* 4. SHAP Feature Importance Chart */}
-      <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      {/* 4. Key Factors Chart */}
+      <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-          SHAP Feature Importance (Prediction Explanation)
+          Key Driving Factors
         </h3>
         {shapData.length > 0 ? (
           <div className="mt-3 h-64">
@@ -155,7 +166,7 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis type="category" dataKey="feature" width={135} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="impact" name="|SHAP Impact|">
+                <Bar dataKey="impact" name="Impact">
                   {shapData.map((entry) => (
                     <Cell
                       key={entry.feature}
@@ -167,15 +178,15 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
             </ResponsiveContainer>
           </div>
         ) : (
-          <p className="mt-6 text-xs text-slate-500">SHAP values populate when model inference runs.</p>
+          <p className="mt-6 text-xs text-slate-500">Factor weights are unavailable for this estimate.</p>
         )}
       </div>
 
       {/* 5. Model Performance Comparison Chart */}
       {modelCompData.length > 0 && (
-        <div className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
           <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-            Holdout Model Performance Comparison (Trained on 6,295 Crunchbase Startups)
+            Model Comparison
           </h3>
           <div className="mt-3 h-64">
             <ResponsiveContainer width="100%" height="100%">
