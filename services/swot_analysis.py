@@ -16,7 +16,7 @@ def generate_swot_analysis(
     threats: list[str] = []
 
     # Strengths (internal positives)
-    strengths.append(f"Clear differentiation claim: {startup_input['unique_selling_proposition']}.")
+    strengths.append(f"Clear differentiation claim: {startup_input['unique_selling_proposition'].rstrip('.')}.")
     if float(startup_input["founder_experience_years"]) >= 3:
         strengths.append(f"Experienced leadership ({startup_input['founder_experience_years']} years founder domain experience).")
     if float(startup_input["technical_expertise_rating"]) >= 4:
@@ -29,6 +29,15 @@ def generate_swot_analysis(
     # Weaknesses (internal limitations)
     if financial.get("missing_inputs"):
         weaknesses.append(f"Incomplete financial visibility (missing: {', '.join(financial['missing_inputs'])}).")
+    if financial.get("estimated_monthly_profit_or_loss") is not None and financial["estimated_monthly_profit_or_loss"] < 0:
+        burn_abs = abs(financial["estimated_monthly_profit_or_loss"])
+        weaknesses.append(
+            f"Negative projected monthly cash flow (-${burn_abs:,.0f}/month net burn)."
+        )
+    if financial.get("funding_gap") is not None and financial["funding_gap"] > 0:
+        weaknesses.append(
+            f"Unclosed funding gap of ${financial['funding_gap']:,.0f} between capital available and stated requirements."
+        )
     if financial.get("runway_months") is not None and financial["runway_months"] < 9:
         weaknesses.append(f"Constrained cash runway ({financial['runway_months']} months at projected net burn).")
     if int(startup_input["existing_customers"]) == 0:
@@ -37,6 +46,10 @@ def generate_swot_analysis(
         weaknesses.append("Single-founder execution concentration.")
     if startup_input["product_development_status"] in {"Concept", "Wireframe / Prototype"}:
         weaknesses.append(f"Early build maturity ({startup_input['product_development_status']}).")
+    if float(startup_input["business_experience_rating"]) < 3.5:
+        weaknesses.append(
+            f"Developing commercial/business leadership rating ({startup_input['business_experience_rating']}/5)."
+        )
 
     # Opportunities (external positives)
     if startup_input["market_demand"] in {"High", "Medium"}:
