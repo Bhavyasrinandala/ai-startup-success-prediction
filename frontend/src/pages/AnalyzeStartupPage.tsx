@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Loader2, Plus, RotateCcw, Save, Sparkles, Trash2 } from "lucide-react";
+import { FileText, Loader2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
 import { analyzeStartup } from "../services/api";
 import { CompetitorEntry, StartupInput, ValidationResult } from "../types/startup";
 
@@ -224,11 +224,11 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-navy-900 dark:text-white">
-            Startup Information Collection
+          <h2 className="text-xl font-bold text-navy-900 dark:text-white">
+            New Evaluation
           </h2>
           <p className="text-xs text-slate-500">
-            Fields marked * are required. Leave optional quantitative fields blank if unknown — missing inputs are never fabricated.
+            Required fields are marked *. Optional fields may be left blank.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -236,12 +236,12 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
             type="button"
             onClick={() => {
               setForm(EDITABLE_TEMPLATE);
-              setNoticeMsg("Loaded editable example template for quick testing.");
+              setNoticeMsg("Example data loaded.");
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-navy-900 hover:bg-blue-100"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            <Sparkles className="h-3.5 w-3.5 text-blue-600" />
-            Load Editable Example
+            <FileText className="h-3.5 w-3.5 text-blue-600" />
+            Load Example
           </button>
           <button
             type="button"
@@ -436,7 +436,7 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
       {/* SECTION D */}
       <section className={sectionCls}>
         <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-          Section D: Financial Information (Optional — Leave Blank If Unknown)
+          Section D: Financial Information (Optional)
         </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -558,10 +558,10 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
           {loading ? (
             <>
               <Loader2 className="h-5 w-5 animate-spin" />
-              <span>Running Validation Pipeline...</span>
+              <span>Evaluating...</span>
             </>
           ) : (
-            <span>ANALYZE MY STARTUP</span>
+            <span>Run Evaluation</span>
           )}
         </button>
       </div>

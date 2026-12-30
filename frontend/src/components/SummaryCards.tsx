@@ -11,15 +11,15 @@ export const SummaryCards: React.FC<{ result: ValidationResult }> = ({ result })
 
   const cards = [
     {
-      label: "Estimated Success Potential",
+      label: "Success Potential",
       value: probDisplay,
-      sub: prediction.success_probability !== null ? "Calibrated ML statistical estimate" : "Complete funding/industry profile",
+      sub: prediction.success_probability !== null ? "Historical statistical estimate" : "Add funding & industry details",
       accent: "border-t-blue-600",
     },
     {
       label: "Predicted Outcome",
       value: prediction.predicted_outcome_category,
-      sub: `Readiness Rubric: ${readiness_score.score}/100`,
+      sub: `Readiness: ${readiness_score.score}/100`,
       accent: "border-t-navy-800",
     },
     {
@@ -33,14 +33,14 @@ export const SummaryCards: React.FC<{ result: ValidationResult }> = ({ result })
       value: financial_analysis.feasibility_status,
       sub:
         financial_analysis.runway_months !== null
-          ? `Est. Runway: ${financial_analysis.runway_months} mo`
-          : "Based on provided financials",
+          ? `Runway: ${financial_analysis.runway_months} mo`
+          : "Based on provided inputs",
       accent: "border-t-emerald-600",
     },
     {
-      label: "Overall Business Risk",
+      label: "Overall Risk",
       value: `${risk_assessment.overall_risk_level} (${risk_assessment.overall_risk_score})`,
-      sub: "Scale 0-100 across 8 dimensions",
+      sub: "0–100 scale",
       accent: "border-t-amber-500",
     },
   ];
