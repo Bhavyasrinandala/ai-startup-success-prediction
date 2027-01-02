@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FileText, Loader2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, FileText, Loader2, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
 import { analyzeStartup } from "../services/api";
 import { CompetitorEntry, StartupInput, ValidationResult } from "../types/startup";
 
@@ -136,6 +136,7 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
     }
   });
   const [loading, setLoading] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [noticeMsg, setNoticeMsg] = useState<string | null>(null);
 
@@ -215,10 +216,10 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
   };
 
   const inputCls =
-    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white";
+    "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white";
   const labelCls = "mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300";
   const sectionCls =
-    "rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900";
+    "rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -275,37 +276,37 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
 
       {/* SECTION A */}
       <section className={sectionCls}>
-        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-          Section A: Basic Startup Information
+        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+          Basics
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label className={labelCls}>Startup Name *</label>
-            <input required minLength={2} className={inputCls} value={form.startup_name} onChange={(e) => setField("startup_name", e.target.value)} placeholder="e.g., FinPulse AI" />
+            <input required minLength={2} className={inputCls} value={form.startup_name} onChange={(e) => setField("startup_name", e.target.value)} placeholder="FinPulse Analytics" />
           </div>
           <div>
-            <label className={labelCls}>Industry * (e.g., Software, Biotechnology, Health Care)</label>
-            <input required minLength={2} className={inputCls} value={form.industry} onChange={(e) => setField("industry", e.target.value)} placeholder="e.g., Software" />
+            <label className={labelCls}>Industry *</label>
+            <input required minLength={2} className={inputCls} value={form.industry} onChange={(e) => setField("industry", e.target.value)} placeholder="Software" />
           </div>
           <div>
-            <label className={labelCls}>Business Category *</label>
-            <input required minLength={2} className={inputCls} value={form.business_category} onChange={(e) => setField("business_category", e.target.value)} placeholder="e.g., FinTech SaaS" />
+            <label className={labelCls}>Category *</label>
+            <input required minLength={2} className={inputCls} value={form.business_category} onChange={(e) => setField("business_category", e.target.value)} placeholder="FinTech SaaS" />
           </div>
           <div>
-            <label className={labelCls}>Startup Location (City/State) *</label>
-            <input required minLength={2} className={inputCls} value={form.startup_location} onChange={(e) => setField("startup_location", e.target.value)} placeholder="e.g., Austin, TX" />
+            <label className={labelCls}>Location *</label>
+            <input required minLength={2} className={inputCls} value={form.startup_location} onChange={(e) => setField("startup_location", e.target.value)} placeholder="Austin, TX" />
           </div>
           <div>
             <label className={labelCls}>Country *</label>
-            <input required minLength={2} className={inputCls} value={form.country} onChange={(e) => setField("country", e.target.value)} placeholder="e.g., USA, India, GBR" />
+            <input required minLength={2} className={inputCls} value={form.country} onChange={(e) => setField("country", e.target.value)} placeholder="USA" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className={labelCls}>Founding Year (Optional)</label>
+              <label className={labelCls}>Founded</label>
               <input type="number" min={1950} max={2035} className={inputCls} value={form.founding_year ?? ""} onChange={(e) => setOptionalNumber("founding_year", e.target.value)} />
             </div>
             <div>
-              <label className={labelCls}>Current Stage *</label>
+              <label className={labelCls}>Stage *</label>
               <select className={inputCls} value={form.current_startup_stage} onChange={(e) => setField("current_startup_stage", e.target.value)}>
                 {["Idea", "MVP", "Pre-Seed", "Seed", "Series A", "Series B+", "Growth"].map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -314,28 +315,28 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
             </div>
           </div>
           <div className="md:col-span-3">
-            <label className={labelCls}>Startup Idea Summary * (min 10 chars)</label>
-            <textarea required minLength={10} rows={2} className={inputCls} value={form.startup_idea} onChange={(e) => setField("startup_idea", e.target.value)} placeholder="Describe your startup idea concisely..." />
+            <label className={labelCls}>Idea Summary *</label>
+            <textarea required minLength={10} rows={2} className={inputCls} value={form.startup_idea} onChange={(e) => setField("startup_idea", e.target.value)} placeholder="What does your startup build?" />
           </div>
         </div>
       </section>
 
       {/* SECTION B */}
       <section className={sectionCls}>
-        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-          Section B: Idea and Business Model
+        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+          Business Model
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <label className={labelCls}>Problem Statement * (min 10 chars)</label>
+            <label className={labelCls}>Problem *</label>
             <textarea required minLength={10} rows={2} className={inputCls} value={form.problem_statement} onChange={(e) => setField("problem_statement", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Proposed Solution * (min 10 chars)</label>
+            <label className={labelCls}>Solution *</label>
             <textarea required minLength={10} rows={2} className={inputCls} value={form.proposed_solution} onChange={(e) => setField("proposed_solution", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Unique Selling Proposition *</label>
+            <label className={labelCls}>Unique Value Proposition *</label>
             <input required minLength={5} className={inputCls} value={form.unique_selling_proposition} onChange={(e) => setField("unique_selling_proposition", e.target.value)} />
           </div>
           <div>
@@ -359,11 +360,11 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
             <input required minLength={2} className={inputCls} value={form.revenue_model} onChange={(e) => setField("revenue_model", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Pricing Strategy *</label>
-            <input required minLength={2} className={inputCls} value={form.pricing_strategy} onChange={(e) => setField("pricing_strategy", e.target.value)} placeholder="e.g., $99/mo Pro, $499/mo Team" />
+            <label className={labelCls}>Pricing *</label>
+            <input required minLength={2} className={inputCls} value={form.pricing_strategy} onChange={(e) => setField("pricing_strategy", e.target.value)} placeholder="$99/mo" />
           </div>
           <div className="md:col-span-2">
-            <label className={labelCls}>Product or Service Description * (min 10 chars)</label>
+            <label className={labelCls}>Product Description *</label>
             <textarea required minLength={10} rows={2} className={inputCls} value={form.product_description} onChange={(e) => setField("product_description", e.target.value)} />
           </div>
         </div>
@@ -371,21 +372,13 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
 
       {/* SECTION C */}
       <section className={sectionCls}>
-        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-          Section C: Market Information
+        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+          Market
         </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <label className={labelCls}>Target Market *</label>
             <input required minLength={2} className={inputCls} value={form.target_market} onChange={(e) => setField("target_market", e.target.value)} />
-          </div>
-          <div>
-            <label className={labelCls}>Estimated Market Size USD (Optional)</label>
-            <input type="number" min={1} className={inputCls} value={form.estimated_market_size ?? ""} onChange={(e) => setOptionalNumber("estimated_market_size", e.target.value)} placeholder="Leave blank if unknown" />
-          </div>
-          <div>
-            <label className={labelCls}>Market Growth Estimate % (Optional)</label>
-            <input type="number" step="0.1" min={-50} max={500} className={inputCls} value={form.market_growth_estimate_pct ?? ""} onChange={(e) => setOptionalNumber("market_growth_estimate_pct", e.target.value)} placeholder="e.g., 15" />
           </div>
           <div>
             <label className={labelCls}>Market Demand *</label>
@@ -394,7 +387,7 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
             </select>
           </div>
           <div>
-            <label className={labelCls}>Customer Problem Severity *</label>
+            <label className={labelCls}>Problem Severity *</label>
             <select className={inputCls} value={form.customer_problem_severity} onChange={(e) => setField("customer_problem_severity", e.target.value)}>
               {["Low", "Medium", "High", "Critical"].map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -403,73 +396,38 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
             <label className={labelCls}>Competitive Advantage *</label>
             <input required minLength={3} className={inputCls} value={form.competitive_advantage} onChange={(e) => setField("competitive_advantage", e.target.value)} />
           </div>
-          <div className="md:col-span-3">
-            <label className={labelCls}>Existing Competitors (Optional, comma-separated names)</label>
-            <input className={inputCls} value={form.existing_competitors ?? ""} onChange={(e) => setField("existing_competitors", e.target.value)} placeholder="e.g., Competitor A, Competitor B" />
+          <div className="md:col-span-2">
+            <label className={labelCls}>Competitors</label>
+            <input className={inputCls} value={form.existing_competitors ?? ""} onChange={(e) => setField("existing_competitors", e.target.value)} placeholder="Competitor A, Competitor B" />
           </div>
-        </div>
-
-        <div className="mt-4">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-              Detailed Competitor Profiles (Optional)
-            </span>
-            <button type="button" onClick={addCompetitor} className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-              <Plus className="h-3.5 w-3.5" /> Add Competitor
-            </button>
-          </div>
-          {form.competitors.map((comp, idx) => (
-            <div key={idx} className="mb-2 grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-3 md:grid-cols-6 dark:border-slate-700">
-              <input className={inputCls} placeholder="Name *" value={comp.name} onChange={(e) => updateCompetitor(idx, "name", e.target.value)} />
-              <input className={inputCls} placeholder="Product/Service" value={comp.product_or_service || ""} onChange={(e) => updateCompetitor(idx, "product_or_service", e.target.value)} />
-              <input className={inputCls} placeholder="Target Audience" value={comp.target_audience || ""} onChange={(e) => updateCompetitor(idx, "target_audience", e.target.value)} />
-              <input className={inputCls} placeholder="Verified Pricing" value={comp.pricing || ""} onChange={(e) => updateCompetitor(idx, "pricing", e.target.value)} />
-              <input className={inputCls} placeholder="Strengths / Weaknesses" value={comp.strengths || ""} onChange={(e) => updateCompetitor(idx, "strengths", e.target.value)} />
-              <button type="button" onClick={() => removeCompetitor(idx)} className="inline-flex items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* SECTION D */}
       <section className={sectionCls}>
-        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-          Section D: Financial Information (Optional)
+        <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+          Financials
         </h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div>
-            <label className={labelCls}>Initial Investment (USD)</label>
+            <label className={labelCls}>Initial Investment ($)</label>
             <input type="number" min={0} className={inputCls} value={form.initial_investment ?? ""} onChange={(e) => setOptionalNumber("initial_investment", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Available Capital (USD)</label>
+            <label className={labelCls}>Available Capital ($)</label>
             <input type="number" min={0} className={inputCls} value={form.available_capital ?? ""} onChange={(e) => setOptionalNumber("available_capital", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Expected Monthly Revenue (USD)</label>
+            <label className={labelCls}>Monthly Revenue ($)</label>
             <input type="number" min={0} className={inputCls} value={form.expected_monthly_revenue ?? ""} onChange={(e) => setOptionalNumber("expected_monthly_revenue", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Expected Monthly Expenses (USD)</label>
+            <label className={labelCls}>Monthly Expenses ($)</label>
             <input type="number" min={0} className={inputCls} value={form.expected_monthly_expenses ?? ""} onChange={(e) => setOptionalNumber("expected_monthly_expenses", e.target.value)} />
           </div>
           <div>
-            <label className={labelCls}>Funding Requirements (USD)</label>
+            <label className={labelCls}>Funding Needed ($)</label>
             <input type="number" min={0} className={inputCls} value={form.funding_requirements ?? ""} onChange={(e) => setOptionalNumber("funding_requirements", e.target.value)} />
-          </div>
-          <div>
-            <label className={labelCls}>Estimated CAC (USD)</label>
-            <input type="number" min={0} className={inputCls} value={form.estimated_cac ?? ""} onChange={(e) => setOptionalNumber("estimated_cac", e.target.value)} />
-          </div>
-          <div>
-            <label className={labelCls}>Expected Profit Margin (%)</label>
-            <input type="number" min={-100} max={100} step="0.1" className={inputCls} value={form.expected_profit_margin_pct ?? ""} onChange={(e) => setOptionalNumber("expected_profit_margin_pct", e.target.value)} />
-          </div>
-          <div>
-            <label className={labelCls}>Expected Break-Even (Months)</label>
-            <input type="number" min={1} max={240} className={inputCls} value={form.expected_break_even_months ?? ""} onChange={(e) => setOptionalNumber("expected_break_even_months", e.target.value)} />
           </div>
         </div>
       </section>
@@ -477,12 +435,12 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
       {/* SECTION E & F */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className={sectionCls}>
-          <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-            Section E: Team Information
+          <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+            Team
           </h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className={labelCls}>Number of Founders *</label>
+              <label className={labelCls}>Founders *</label>
               <input required type="number" min={1} max={50} className={inputCls} value={form.number_of_founders} onChange={(e) => setField("number_of_founders", Number(e.target.value))} />
             </div>
             <div>
@@ -490,36 +448,32 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
               <input required type="number" min={1} max={50000} className={inputCls} value={form.team_size} onChange={(e) => setField("team_size", Number(e.target.value))} />
             </div>
             <div>
-              <label className={labelCls}>Founder Experience (Years) *</label>
+              <label className={labelCls}>Experience (Years) *</label>
               <input required type="number" min={0} max={60} step="0.5" className={inputCls} value={form.founder_experience_years} onChange={(e) => setField("founder_experience_years", Number(e.target.value))} />
             </div>
             <div>
-              <label className={labelCls}>Technical Expertise (1-5) *</label>
+              <label className={labelCls}>Tech Rating (1–5) *</label>
               <input required type="number" min={1} max={5} step="0.5" className={inputCls} value={form.technical_expertise_rating} onChange={(e) => setField("technical_expertise_rating", Number(e.target.value))} />
             </div>
             <div>
-              <label className={labelCls}>Business Experience (1-5) *</label>
+              <label className={labelCls}>Business Rating (1–5) *</label>
               <input required type="number" min={1} max={5} step="0.5" className={inputCls} value={form.business_experience_rating} onChange={(e) => setField("business_experience_rating", Number(e.target.value))} />
             </div>
             <div className="col-span-2">
-              <label className={labelCls}>Team Skills *</label>
-              <input required minLength={2} className={inputCls} value={form.team_skills} onChange={(e) => setField("team_skills", e.target.value)} placeholder="e.g., Full-Stack, ML, Enterprise Sales" />
+              <label className={labelCls}>Skills *</label>
+              <input required minLength={2} className={inputCls} value={form.team_skills} onChange={(e) => setField("team_skills", e.target.value)} placeholder="Engineering, Sales, Product" />
             </div>
           </div>
         </section>
 
         <section className={sectionCls}>
-          <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold uppercase tracking-wider text-navy-800 dark:border-slate-800 dark:text-blue-300">
-            Section F: Customer Traction
+          <h3 className="mb-4 border-b border-slate-100 pb-2 text-sm font-bold text-navy-900 dark:border-slate-800 dark:text-blue-300">
+            Traction
           </h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className={labelCls}>Existing Customers *</label>
+              <label className={labelCls}>Customers *</label>
               <input required type="number" min={0} className={inputCls} value={form.existing_customers} onChange={(e) => setField("existing_customers", Number(e.target.value))} />
-            </div>
-            <div>
-              <label className={labelCls}>Monthly Growth % (Optional)</label>
-              <input type="number" min={-100} max={1000} step="0.5" className={inputCls} value={form.monthly_customer_growth_pct ?? ""} onChange={(e) => setOptionalNumber("monthly_customer_growth_pct", e.target.value)} />
             </div>
             <div>
               <label className={labelCls}>Product Status *</label>
@@ -529,7 +483,7 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
                 ))}
               </select>
             </div>
-            <div>
+            <div className="col-span-2">
               <label className={labelCls}>Validation Status *</label>
               <select className={inputCls} value={form.current_validation_status} onChange={(e) => setField("current_validation_status", e.target.value)}>
                 {["Idea Only", "Unvalidated", "Waitlist / Surveys", "Pilot / Beta Users", "Paying Customers"].map((v) => (
@@ -537,17 +491,83 @@ export const AnalyzeStartupPage: React.FC<AnalyzePageProps> = ({ onAnalysisCompl
                 ))}
               </select>
             </div>
-            <div>
-              <label className={labelCls}>Revenue Generated USD (Optional)</label>
-              <input type="number" min={0} className={inputCls} value={form.revenue_generated ?? ""} onChange={(e) => setOptionalNumber("revenue_generated", e.target.value)} />
-            </div>
-            <div>
-              <label className={labelCls}>Retention Info (Optional)</label>
-              <input className={inputCls} value={form.customer_retention_info ?? ""} onChange={(e) => setField("customer_retention_info", e.target.value)} placeholder="e.g., 92% monthly retention" />
-            </div>
           </div>
         </section>
       </div>
+
+      {/* Collapsible Optional Extras */}
+      <section className={sectionCls}>
+        <button
+          type="button"
+          onClick={() => setShowAdvanced((prev) => !prev)}
+          className="flex w-full items-center justify-between text-left text-sm font-semibold text-navy-900 dark:text-slate-200"
+        >
+          <span>More Details (Optional)</span>
+          {showAdvanced ? <ChevronUp className="h-4 w-4 text-slate-500" /> : <ChevronDown className="h-4 w-4 text-slate-500" />}
+        </button>
+
+        {showAdvanced && (
+          <div className="mt-4 space-y-5 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label className={labelCls}>Market Size ($)</label>
+                <input type="number" min={1} className={inputCls} value={form.estimated_market_size ?? ""} onChange={(e) => setOptionalNumber("estimated_market_size", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Market Growth (%)</label>
+                <input type="number" step="0.1" min={-50} max={500} className={inputCls} value={form.market_growth_estimate_pct ?? ""} onChange={(e) => setOptionalNumber("market_growth_estimate_pct", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Estimated CAC ($)</label>
+                <input type="number" min={0} className={inputCls} value={form.estimated_cac ?? ""} onChange={(e) => setOptionalNumber("estimated_cac", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Profit Margin (%)</label>
+                <input type="number" min={-100} max={100} step="0.1" className={inputCls} value={form.expected_profit_margin_pct ?? ""} onChange={(e) => setOptionalNumber("expected_profit_margin_pct", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Break-Even (Months)</label>
+                <input type="number" min={1} max={240} className={inputCls} value={form.expected_break_even_months ?? ""} onChange={(e) => setOptionalNumber("expected_break_even_months", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Monthly Customer Growth (%)</label>
+                <input type="number" min={-100} max={1000} step="0.5" className={inputCls} value={form.monthly_customer_growth_pct ?? ""} onChange={(e) => setOptionalNumber("monthly_customer_growth_pct", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Revenue Generated ($)</label>
+                <input type="number" min={0} className={inputCls} value={form.revenue_generated ?? ""} onChange={(e) => setOptionalNumber("revenue_generated", e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Retention Notes</label>
+                <input className={inputCls} value={form.customer_retention_info ?? ""} onChange={(e) => setField("customer_retention_info", e.target.value)} placeholder="92% retention" />
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Competitor Profiles
+                </span>
+                <button type="button" onClick={addCompetitor} className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <Plus className="h-3.5 w-3.5" /> Add Competitor
+                </button>
+              </div>
+              {form.competitors.map((comp, idx) => (
+                <div key={idx} className="mb-2 grid grid-cols-1 gap-2 rounded-md border border-slate-200 p-3 md:grid-cols-6 dark:border-slate-700">
+                  <input className={inputCls} placeholder="Name" value={comp.name} onChange={(e) => updateCompetitor(idx, "name", e.target.value)} />
+                  <input className={inputCls} placeholder="Product" value={comp.product_or_service || ""} onChange={(e) => updateCompetitor(idx, "product_or_service", e.target.value)} />
+                  <input className={inputCls} placeholder="Audience" value={comp.target_audience || ""} onChange={(e) => updateCompetitor(idx, "target_audience", e.target.value)} />
+                  <input className={inputCls} placeholder="Pricing" value={comp.pricing || ""} onChange={(e) => updateCompetitor(idx, "pricing", e.target.value)} />
+                  <input className={inputCls} placeholder="Strengths" value={comp.strengths || ""} onChange={(e) => updateCompetitor(idx, "strengths", e.target.value)} />
+                  <button type="button" onClick={() => removeCompetitor(idx)} className="inline-flex items-center justify-center rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="flex justify-end">
         <button
