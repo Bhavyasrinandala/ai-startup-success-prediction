@@ -27,6 +27,46 @@ const formatUsdTooltip = (val: number): string => {
   return n < 0 ? `-$${abs}` : `$${abs}`;
 };
 
+const formatFeatureLabel = (raw: string): string => {
+  const cleaned = raw.replace(/^num__/, "").replace(/^cat__/, "");
+  const known: Record<string, string> = {
+    funding_total_usd: "Total Funding",
+    log_funding_total_usd: "Funding Scale",
+    funding_rounds: "Funding Rounds",
+    funding_per_round_usd: "Funding / Round",
+    founded_year: "Founded Year",
+    startup_age_years: "Startup Age",
+    days_to_first_funding: "Time to 1st Funding",
+    funding_span_days: "Funding Span",
+    category_count: "Sector Count",
+    has_homepage: "Web Presence",
+    seed: "Seed Funding",
+    venture: "Venture Funding",
+    angel: "Angel Funding",
+    grant: "Grant Funding",
+    debt_financing: "Debt Financing",
+    convertible_note: "Convertible Note",
+    private_equity: "Private Equity",
+    equity_crowdfunding: "Equity Crowdfunding",
+    product_crowdfunding: "Product Crowdfunding",
+    undisclosed: "Undisclosed Funding",
+    round_A: "Series A",
+    round_B: "Series B",
+    round_C: "Series C",
+    round_D: "Series D",
+    round_E: "Series E",
+    round_F: "Series F",
+    round_G: "Series G",
+    round_H: "Series H",
+  };
+  if (known[cleaned]) return known[cleaned];
+  if (cleaned.startsWith("market_")) return `Sector: ${cleaned.slice(7)}`;
+  if (cleaned.startsWith("country_code_")) return `Region: ${cleaned.slice(13)}`;
+  return cleaned
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+};
+
 export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) => {
   const { prediction, financial_analysis, risk_assessment } = result;
 
@@ -48,12 +88,12 @@ export const ChartsPanel: React.FC<{ result: ValidationResult }> = ({ result }) 
   const shapData = (
     prediction.important_factors.length > 0
       ? prediction.important_factors.map((f) => ({
-          feature: f.feature.slice(0, 22),
+          feature: formatFeatureLabel(f.feature).slice(0, 22),
           impact: Number(Math.abs(f.shap_contribution).toFixed(4)),
           direction: f.direction,
         }))
       : prediction.global_shap_importance.slice(0, 8).map((f) => ({
-          feature: f.feature.replace("num__", "").replace("cat__", "").slice(0, 22),
+          feature: formatFeatureLabel(f.feature).slice(0, 22),
           impact: f.mean_abs_shap,
           direction: "Positive",
         }))
