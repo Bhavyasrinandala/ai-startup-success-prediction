@@ -71,13 +71,13 @@ export const PredictionPage: React.FC<{ result: ValidationResult | null }> = ({ 
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500">
-                <th className="py-2">Algorithm</th>
+                <th className="py-2">Model</th>
                 <th>Accuracy</th>
                 <th>Precision</th>
                 <th>Recall</th>
-                <th>F1-Score</th>
-                <th>ROC-AUC</th>
-                <th>CV ROC-AUC</th>
+                <th>F1</th>
+                <th>AUC</th>
+                <th>CV AUC</th>
               </tr>
             </thead>
             <tbody>
@@ -104,18 +104,14 @@ export const MarketPage: React.FC<{ result: ValidationResult | null }> = ({ resu
   if (!result) return <EmptyState />;
   const m = result.market_validation;
   return (
-    <div className="space-y-4 rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-extrabold text-navy-900 dark:text-white">Market Validation</h2>
-        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{m.data_reliability_label}</span>
-      </div>
-      <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Attractiveness:</strong> {m.market_attractiveness} | <strong>Competition Intensity:</strong> {m.competition_intensity}</p>
-      <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Problem-Solution Fit:</strong> {m.problem_solution_fit}</p>
-      <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Trend Note:</strong> {m.industry_trend_note}</p>
-      <h3 className="pt-2 text-sm font-bold text-navy-900 dark:text-white">Recommended Validation Experiments</h3>
+    <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-lg font-bold text-navy-900 dark:text-white">Market Validation</h2>
+      <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Attractiveness:</strong> {m.market_attractiveness} • <strong>Competition:</strong> {m.competition_intensity}</p>
+      <p className="text-xs text-slate-600 dark:text-slate-300"><strong>Problem–Solution Fit:</strong> {m.problem_solution_fit}</p>
+      <h3 className="pt-2 text-sm font-bold text-navy-900 dark:text-white">Suggested Experiments</h3>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {m.validation_experiments.map((exp: any) => (
-          <div key={exp.method} className="rounded-lg border border-blue-100 p-3 dark:border-slate-800">
+          <div key={exp.method} className="rounded-md border border-slate-200 p-3 dark:border-slate-800">
             <p className="text-xs font-bold text-blue-700 dark:text-blue-300">{exp.method}</p>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{exp.goal}</p>
           </div>
@@ -177,7 +173,6 @@ export const RiskPage: React.FC<{ result: ValidationResult | null }> = ({ result
         <h2 className="text-lg font-bold text-navy-900 dark:text-white">
           Risk Assessment — {r.overall_risk_level} ({r.overall_risk_score}/100)
         </h2>
-        <p className="mt-1 text-xs text-slate-500">{r.methodology_note}</p>
         <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={r.risk_dimensions} margin={{ bottom: 20 }}>
@@ -203,16 +198,15 @@ export const RiskPage: React.FC<{ result: ValidationResult | null }> = ({ result
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {r.risk_dimensions.map((d) => (
-          <div key={d.category} className="rounded-xl border border-blue-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div key={d.category} className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-bold text-navy-900 dark:text-white">{d.category}</h4>
-              <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700">
+              <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-slate-800 dark:text-blue-300">
                 {d.severity} ({d.score})
               </span>
             </div>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{d.description}</p>
-            <p className="mt-1 text-[11px] text-slate-500"><strong>Basis:</strong> {d.scoring_basis}</p>
-            <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300"><strong>Mitigation:</strong> {d.mitigation_strategy}</p>
+            <p className="mt-1.5 text-xs text-emerald-700 dark:text-emerald-300"><strong>Action:</strong> {d.mitigation_strategy}</p>
           </div>
         ))}
       </div>
@@ -224,23 +218,22 @@ export const CompetitorPage: React.FC<{ result: ValidationResult | null }> = ({ 
   if (!result) return <EmptyState />;
   const c = result.competitor_analysis;
   return (
-    <div className="space-y-4 rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="text-lg font-extrabold text-navy-900 dark:text-white">Competitor Analysis</h2>
-      <p className="text-xs font-semibold text-blue-700">{c.data_reliability_label}</p>
+    <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-lg font-bold text-navy-900 dark:text-white">Competitors</h2>
       <p className="text-xs text-slate-600 dark:text-slate-300">{c.summary}</p>
       {c.competitors?.length > 0 && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {c.competitors.map((comp: any, i: number) => (
-            <div key={i} className="rounded-lg border border-blue-100 p-3 dark:border-slate-800">
+            <div key={i} className="rounded-md border border-slate-200 p-3 dark:border-slate-800">
               <h4 className="text-sm font-bold">{comp.name}</h4>
-              <p className="text-xs text-slate-500">Product: {comp.product_or_service} | Pricing: {comp.pricing}</p>
-              <p className="mt-1 text-xs">Strengths: {comp.strengths} | Weaknesses: {comp.weaknesses}</p>
+              <p className="text-xs text-slate-500">{comp.product_or_service} • Pricing: {comp.pricing}</p>
+              <p className="mt-1 text-xs">Strengths: {comp.strengths} • Weaknesses: {comp.weaknesses}</p>
               <p className="mt-1 text-xs text-blue-700 dark:text-blue-300">{comp.differentiation_opportunity}</p>
             </div>
           ))}
         </div>
       )}
-      <h3 className="pt-2 text-sm font-bold">Research Next Steps</h3>
+      <h3 className="pt-2 text-sm font-bold">Next Steps</h3>
       <ul className="list-disc space-y-1 pl-4 text-xs text-slate-600 dark:text-slate-300">
         {c.research_suggestions.map((s: string) => <li key={s}>{s}</li>)}
       </ul>
@@ -260,11 +253,11 @@ export const SwotPage: React.FC<{ result: ValidationResult | null }> = ({ result
           { title: "Opportunities", items: s.opportunities, border: "border-l-emerald-600" },
           { title: "Threats", items: s.threats, border: "border-l-rose-600" },
         ].map((q) => (
-          <div key={q.title} className={`rounded-xl border border-blue-100 border-l-4 ${q.border} bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900`}>
+          <div key={q.title} className={`rounded-lg border border-slate-200 border-l-4 ${q.border} bg-white p-5 dark:border-slate-800 dark:bg-slate-900`}>
             <h3 className="text-base font-bold text-navy-900 dark:text-white">{q.title}</h3>
             {q.items.length === 0 ? (
               <p className="mt-2 text-xs italic text-slate-500 dark:text-slate-400">
-                No major items flagged in this quadrant from the submitted inputs.
+                None flagged.
               </p>
             ) : (
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-600 dark:text-slate-300">
@@ -300,12 +293,12 @@ export const RecommendationsPage: React.FC<{ result: ValidationResult | null }> 
   return (
     <div className="space-y-6">
       {phases.map((p) => (
-        <div key={p.label} className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <h3 className="text-sm font-extrabold text-navy-900 dark:text-white">{p.label}</h3>
+        <div key={p.label} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h3 className="text-sm font-bold text-navy-900 dark:text-white">{p.label}</h3>
           <div className="mt-3 space-y-3">
             {p.items.length === 0 ? (
               <p className="text-xs italic text-slate-500 dark:text-slate-400">
-                No actions currently prioritized in this horizon for the submitted startup profile.
+                No actions prioritized for this period.
               </p>
             ) : (
               p.items.map((item: any, idx: number) => (
@@ -397,7 +390,7 @@ export const HistoryPage: React.FC<{
       )}
       {filtered.length === 0 ? (
         <p className="text-xs text-slate-500">
-          {history.length === 0 ? "No analyses persisted yet." : "No matching evaluations found."}
+          {history.length === 0 ? "No evaluations yet." : "No matching evaluations found."}
         </p>
       ) : (
         <div className="overflow-x-auto">
@@ -408,7 +401,7 @@ export const HistoryPage: React.FC<{
                 <th>Startup</th>
                 <th>Industry</th>
                 <th>Stage</th>
-                <th>ML Prob.</th>
+                <th>Potential</th>
                 <th>Readiness</th>
                 <th>Risk</th>
                 <th>Actions</th>
